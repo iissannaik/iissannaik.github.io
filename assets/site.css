@@ -137,7 +137,7 @@ section.block { padding-block: 72px; }
 
 /* Features: items sit on the page, each icon wears a different M3 shape */
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
-.feat { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.feat { display: grid; gap: 12px; align-content: start; justify-items: center; min-width: 0; text-align: center; }
 .feat .badge { position: relative; width: 72px; height: 72px; display: grid; place-items: center; }
 .feat .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s var(--spring); }
 .feat:hover .badge svg { transform: rotate(45deg) scale(1.06); }
@@ -146,7 +146,7 @@ section.block { padding-block: 72px; }
 .feat:nth-child(3n+2) .badge { color: var(--tertiary-container); } .feat:nth-child(3n+2) .badge .ms { color: var(--on-tertiary-container); }
 .feat:nth-child(3n) .badge { color: var(--secondary-container); } .feat:nth-child(3n) .badge .ms { color: var(--on-secondary-container); }
 .feat h3 { font: var(--title-l); }
-.feat p { color: var(--on-surface-variant); font: var(--body-m); font-size: 15px; line-height: 22px; max-width: 32em; }
+.feat p { color: var(--on-surface-variant); font: var(--body-m); font-size: 15px; line-height: 22px; max-width: 32em; margin-inline: auto; }
 .spec { font-variant-numeric: tabular-nums; color: var(--on-surface); font-weight: 500; }
 
 /* Screenshot rail */
