@@ -56,7 +56,7 @@
   function animateHeight(el, from, to, opening) {
     if (reduced()) return null;
     el.classList.add("collapsing");
-    const a = el.animate({ height: [from + "px", to + "px"] }, { duration: opening ? 500 : 450, easing: opening ? DECEL : ACCEL });
+    const a = el.animate({ height: [from + "px", to + "px"] }, { duration: opening ? 450 : 260, easing: opening ? DECEL : ACCEL });
     a.onfinish = a.oncancel = () => el.classList.remove("collapsing");
     return a;
   }
@@ -65,13 +65,10 @@
       el.hidden = false;
       const h = el.scrollHeight;
       const a = animateHeight(el, 0, h, true);
-      if (a) el.animate({ opacity: [0, 1] }, { duration: 400, easing: DECEL });
+      if (a) el.animate({ opacity: [0, 1] }, { duration: 300, easing: "cubic-bezier(.34,.8,.34,1)" });
     } else {
       const a = animateHeight(el, el.offsetHeight, 0, false);
-      if (a) {
-        el.animate({ opacity: [1, 0] }, { duration: 350, easing: ACCEL });
-        a.onfinish = () => { el.hidden = true; el.classList.remove("collapsing"); };
-      } else el.hidden = true;
+      if (a) a.onfinish = () => { el.hidden = true; el.classList.remove("collapsing"); }; else el.hidden = true;
     }
   };
   window.sfSmoothDetails = scope => (scope || document).querySelectorAll(".faq > details, .list > details").forEach(d => {
@@ -97,34 +94,10 @@
 
   const menuBtn = document.getElementById("menuBtn"), sheet = document.getElementById("menuSheet");
   if (menuBtn && sheet) menuBtn.addEventListener("click", () => {
-    const open = sheet.hidden;
-    if (sheet._anim) { sheet._anim.cancel(); sheet._anim = null; }
-    if (reduced()) {
-      sheet.hidden = !open;
-    } else {
-      // Opacity + transform only: no layout reflow, so no frame jitter.
-      sheet.hidden = false;
-      const animation = sheet.animate(
-        [
-          { opacity: 0, transform: "translateY(-10px) scaleY(.96)" },
-          { opacity: 1, transform: "none" },
-        ],
-        {
-          duration: open ? 450 : 380,
-          easing: open ? "cubic-bezier(.05,.7,.1,1)" : "cubic-bezier(.3,0,.8,.15)",
-          direction: open ? "normal" : "reverse",
-          fill: "both",
-        },
-      );
-      sheet._anim = animation;
-      animation.finished.then(() => {
-        if (sheet._anim !== animation) return;
-        sheet._anim = null;
-        if (!open) sheet.hidden = true;
-      }).catch(() => {});
-    }
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.querySelector(".ms").textContent = open ? "close" : "menu";
+    sheet.hidden = !sheet.hidden;
+    if (!sheet.hidden && !reduced()) { sheet.classList.remove("sheet-in"); void sheet.offsetWidth; sheet.classList.add("sheet-in"); }
+    menuBtn.setAttribute("aria-expanded", String(!sheet.hidden));
+    menuBtn.querySelector(".ms").textContent = sheet.hidden ? "menu" : "close";
   });
 })();
 

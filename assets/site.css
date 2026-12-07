@@ -233,7 +233,7 @@ footer { background: var(--surface-low); margin-top: 72px; }
 
 /* Mobile menu */
 .menu-only { display: none; }
-.menu-sheet { display: grid; gap: 4px; padding-block: 8px 16px; position: absolute; top: 100%; left: 0; right: 0; z-index: 19; margin: 0 auto; background: var(--surface); box-shadow: 0 12px 24px rgb(0 0 0 / .18); transform-origin: top; will-change: transform, opacity; }
+.menu-sheet { display: grid; gap: 4px; padding-block: 0 16px; }
 .menu-sheet a { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 20px; border-radius: var(--r-full); text-decoration: none; font: var(--label-l); font-size: 16px; color: var(--on-surface-variant); }
 .menu-sheet a:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
 .menu-sheet a.on { background: var(--secondary-container); color: var(--on-secondary-container); }
