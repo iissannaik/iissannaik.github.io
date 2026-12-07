@@ -137,6 +137,39 @@
   });
 })();
 
+// Offline: show a friendly notice over any open page, and register the
+// service worker so a fresh visit without a connection shows it too.
+(function () {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+  const id = 'offlineOverlay';
+  if (document.getElementById(id)) return;
+  const el = document.createElement('div');
+  el.id = id;
+  el.className = 'offline-overlay';
+  el.hidden = true;
+  el.innerHTML =
+    '<main class="card">' +
+    '<div class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="27" y="12" width="46" height="76" rx="8"/><path d="M43 18h14"/><path d="M38 40h9M53 40h9"/>' +
+    '<circle cx="42.5" cy="52" r="2.5" fill="currentColor" stroke="none"/><circle cx="57.5" cy="52" r="2.5" fill="currentColor" stroke="none"/>' +
+    '<ellipse cx="50" cy="67" rx="7" ry="9" fill="currentColor" stroke="none"/>' +
+    '<path d="M74 30c6-3 10-1 10-1M77 42c6-2 9 0 9 0" stroke-width="3"/></svg></div>' +
+    '<h2>Oops! No internet</h2>' +
+    '<p>Please check if your Wi-Fi or mobile network is switched on, then try again.</p>' +
+    '<button type="button">Try Again</button></main>';
+  document.body.appendChild(el);
+  const show = () => { el.hidden = false; };
+  const hide = () => { el.hidden = true; };
+  window.addEventListener('offline', show);
+  window.addEventListener('online', hide);
+  if (navigator.onLine === false) show();
+  el.querySelector('button').addEventListener('click', () => {
+    if (navigator.onLine) location.reload();
+  });
+})();
+
 // Home download block: swap in the latest GitHub release. The build already
 // writes a recent one into the HTML, so a failed fetch leaves a working page.
 (function () {

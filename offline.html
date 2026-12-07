@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No internet - Mornye Neo</title>
+<meta name="theme-color" content="#f4fbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1415" media="(prefers-color-scheme: dark)">
+<style>
+  :root { color-scheme: light; --bg:#f4fbfa; --fg:#161d1d; --muted:#3f4949; --tint:#9cf1f2; --ink:#004f51; --accent:#00696b; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#0e1415; --fg:#dde4e3; --muted:#bec8c8; --tint:#004f51; --ink:#9cf1f2; --accent:#80d4d6; --on:#003738; } }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; min-height:100dvh; display:grid; place-items:center; padding:24px; background:var(--bg); color:var(--fg); font:400 16px/24px system-ui,-apple-system,"Segoe UI",sans-serif; text-align:center; }
+  .card { display:grid; gap:20px; justify-items:center; max-width:420px; }
+  .art { width:192px; height:192px; border-radius:50%; background:var(--tint); display:grid; place-items:center; }
+  .art svg { width:120px; height:120px; color:var(--ink); }
+  h1 { margin:0; font:600 clamp(32px,8vw,44px)/1.05 system-ui,sans-serif; letter-spacing:-.02em; text-transform:uppercase; }
+  p { margin:0; color:var(--muted); font-size:17px; line-height:26px; }
+  button { min-height:56px; padding:0 32px; border:0; border-radius:999px; background:var(--accent); color:var(--on); font:600 16px/24px system-ui,sans-serif; cursor:pointer; }
+  button:active { transform:scale(.97); }
+  @media (prefers-reduced-motion: reduce) { button:active { transform:none; } }
+  footer { position:fixed; bottom:24px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="27" y="12" width="46" height="76" rx="8"/>
+        <path d="M43 18h14"/>
+        <path d="M38 40h9M53 40h9"/>
+        <circle cx="42.5" cy="52" r="2.5" fill="currentColor" stroke="none"/>
+        <circle cx="57.5" cy="52" r="2.5" fill="currentColor" stroke="none"/>
+        <ellipse cx="50" cy="67" rx="7" ry="9" fill="currentColor" stroke="none"/>
+        <path d="M74 30c6-3 10-1 10-1M77 42c6-2 9 0 9 0" stroke-width="3"/>
+      </svg>
+    </div>
+    <h1>Oops! No internet</h1>
+    <p>Please check if your Wi-Fi or mobile network is switched on, then try again.</p>
+    <button id="retry" type="button">Try Again</button>
+  </main>
+  <footer>Mornye Neo</footer>
+<script>
+  document.getElementById('retry').addEventListener('click', function () {
+    if (navigator.onLine) { location.reload(); }
+    else { this.textContent = 'Still offline - try again'; }
+  });
+</script>
+</body>
+</html>
