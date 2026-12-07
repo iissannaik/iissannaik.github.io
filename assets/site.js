@@ -101,6 +101,40 @@
   });
 })();
 
+// Hero: copy the extension registry URL without leaving the page.
+(function () {
+  const button = document.getElementById("copyExtRepo");
+  if (!button) return;
+  const url = "https://raw.githubusercontent.com/mornyeapp/Mornye-Extension/main/registry.json";
+  const label = document.getElementById("copyExtRepoLabel");
+  const icon = document.getElementById("copyExtRepoIcon");
+  let timer;
+  const show = (text, glyph) => { label.textContent = text; icon.textContent = glyph; };
+  button.addEventListener("click", async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = url;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (!copied) throw new Error("copy failed");
+      }
+      show("Copied", "check");
+    } catch (e) {
+      show("Copy failed", "error");
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => show("Copy extension repository", "content_copy"), 2000);
+  });
+})();
+
 // Home download block: swap in the latest GitHub release. The build already
 // writes a recent one into the HTML, so a failed fetch leaves a working page.
 (function () {
