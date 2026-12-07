@@ -88,8 +88,9 @@ p { margin: 0; }
 @media (max-width: 760px) { .nav li:not(.keep) { display: none; } }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 24px; border-radius: var(--r-full); text-decoration: none; font: var(--title-m); border: 0; cursor: pointer; transition: border-radius .35s var(--spring-fast), background .2s var(--effects), box-shadow .2s var(--effects); }
-.btn:active { border-radius: 16px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 24px; border-radius: var(--r-full); text-decoration: none; font: var(--title-m); border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-radius .35s var(--spring-fast), background .2s var(--effects), box-shadow .2s var(--effects); }
+.btn:active { transform: scale(.97); transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
 .btn.filled { background: var(--primary); color: var(--on-primary); }
 .btn.filled:hover { box-shadow: 0 1px 3px rgb(0 0 0 / .2), 0 2px 6px rgb(0 0 0 / .12); }
 .btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
