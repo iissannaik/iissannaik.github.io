@@ -217,7 +217,8 @@ footer { background: var(--surface-low); margin-top: 72px; }
 .theme-vt *, .theme-vt *::before, .theme-vt *::after { transition: none !important; }
 
 /* Offline notice: shown over any page when the connection drops. */
-.offline-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: var(--surface); }
+.offline-overlay { position: fixed; inset: 0; height: 100dvh; z-index: 100; display: grid; place-items: center; padding: 24px; background: var(--surface); touch-action: none; overscroll-behavior: contain; }
+html.offline-lock, html.offline-lock body { overflow: hidden !important; overscroll-behavior: none; }
 .offline-overlay .card { display: grid; gap: 20px; justify-items: center; text-align: center; max-width: 420px; }
 .offline-overlay .art { width: 160px; height: 160px; border-radius: 50%; background: var(--primary-container); display: grid; place-items: center; }
 .offline-overlay .art svg { width: 104px; height: 104px; color: var(--on-primary-container); }

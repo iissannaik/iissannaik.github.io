@@ -160,8 +160,14 @@
     '<p>Please check if your Wi-Fi or mobile network is switched on, then try again.</p>' +
     '<button type="button">Try Again</button></main>';
   document.body.appendChild(el);
-  const show = () => { el.hidden = false; };
-  const hide = () => { el.hidden = true; };
+  const show = () => {
+    el.hidden = false;
+    document.documentElement.classList.add('offline-lock');
+  };
+  const hide = () => {
+    el.hidden = true;
+    document.documentElement.classList.remove('offline-lock');
+  };
   window.addEventListener('offline', show);
   window.addEventListener('online', hide);
   if (navigator.onLine === false) show();
