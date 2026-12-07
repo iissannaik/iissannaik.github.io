@@ -55,7 +55,7 @@
   color-scheme: dark;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--surface); color: var(--on-surface); font: var(--body-l); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -67,7 +67,7 @@ p { margin: 0; }
 @media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
 .ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; font-variation-settings: "FILL" 0, "wght" 400, "opsz" 24; display: inline-block; flex: none; }
 .ms.fill { font-variation-settings: "FILL" 1, "wght" 400, "opsz" 24; }
-:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
 
 /* Top app bar */
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); transition: background .2s; }
@@ -88,9 +88,7 @@ p { margin: 0; }
 @media (max-width: 760px) { .nav li:not(.keep) { display: none; } }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 24px; border-radius: var(--r-full); text-decoration: none; font: var(--title-m); border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-radius .35s var(--spring-fast), background .2s var(--effects), box-shadow .2s var(--effects); }
-.btn:active { transform: scale(.97); transform-origin: center; }
-@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 24px; border-radius: var(--r-full); text-decoration: none; font: var(--title-m); border: 0; cursor: pointer; transition: background .2s var(--effects), box-shadow .2s var(--effects), border-radius .35s var(--spring-fast); }
 .btn.filled { background: var(--primary); color: var(--on-primary); }
 .btn.filled:hover { box-shadow: 0 1px 3px rgb(0 0 0 / .2), 0 2px 6px rgb(0 0 0 / .12); }
 .btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
