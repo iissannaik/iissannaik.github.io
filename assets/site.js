@@ -94,10 +94,11 @@
 
   const menuBtn = document.getElementById("menuBtn"), sheet = document.getElementById("menuSheet");
   if (menuBtn && sheet) menuBtn.addEventListener("click", () => {
-    sheet.hidden = !sheet.hidden;
-    if (!sheet.hidden && !reduced()) { sheet.classList.remove("sheet-in"); void sheet.offsetWidth; sheet.classList.add("sheet-in"); }
-    menuBtn.setAttribute("aria-expanded", String(!sheet.hidden));
-    menuBtn.querySelector(".ms").textContent = sheet.hidden ? "menu" : "close";
+    const open = sheet.hidden;
+    // Animate the sheet's height so the content below slides down smoothly.
+    window.sfToggleBlock(sheet, open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.querySelector(".ms").textContent = open ? "close" : "menu";
   });
 })();
 
