@@ -105,12 +105,25 @@
     const as = results.querySelectorAll("a"); if (!as.length) return;
     as[sel].classList.remove("sel"); sel = (sel + d + as.length) % as.length; as[sel].classList.add("sel"); as[sel].scrollIntoView({ block: "nearest" });
   }
-  function openSearch() { search.hidden = false; input.value = ""; render(); setTimeout(() => input.focus(), 0); }
+  let searchTimer;
+  function openSearch() {
+    clearTimeout(searchTimer);
+    search.classList.remove("closing");
+    search.hidden = false;
+    input.value = "";
+    render();
+    setTimeout(() => input.focus(), 0);
+  }
   function closeSearch() {
     if (search.hidden || search.classList.contains("closing")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { search.hidden = true; return; }
     search.classList.add("closing");
-    setTimeout(() => { search.hidden = true; search.classList.remove("closing"); }, 180);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      if (!search.classList.contains("closing")) return;
+      search.hidden = true;
+      search.classList.remove("closing");
+    }, 180);
   }
   document.getElementById("searchBtn").addEventListener("click", openSearch);
   document.getElementById("searchClose").addEventListener("click", closeSearch);
