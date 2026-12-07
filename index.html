@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mornye Neo - Music Metadata and Tagging</title>
+<meta name="description" content="Match a song from a link or a name across music catalogs and fill in cover art, synced lyrics and full tags. Built with Flutter and Rust.">
+<meta name="theme-color" content="#f4fbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1415" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://iissannaik.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mornye Neo">
+<meta property="og:title" content="Mornye Neo - Music Metadata and Tagging">
+<meta property="og:description" content="Match a song from a link or a name across music catalogs and fill in cover art, synced lyrics and full tags. Built with Flutter and Rust.">
+<meta property="og:url" content="https://iissannaik.github.io/">
+<meta property="og:image" content="https://iissannaik.github.io/assets/showcase-light.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sf-logo" viewBox="31 23 38 50"><path d="M50 27V68M38 57L50 69L62 57M35 36V46M65 36V46" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#sf-logo"/></svg><b>Mornye Neo</b></a>
+    <ul class="nav">
+      <li><a class="on" href="/">Home</a></li>
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/downloads">Downloads</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/partners">Partners</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li class="keep"><button class="icon-btn" id="theme" type="button" aria-label="Switch theme"><span class="ms" id="themeIcon">brightness_auto</span></button></li>
+      <li class="keep menu-only"><button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuSheet"><span class="ms">menu</span></button></li>
+    </ul>
+  </div>
+  <nav class="wrap menu-sheet" id="menuSheet" hidden>
+    <a class="on" href="/"><span class="ms">home</span>Home</a>
+    <a href="/#features"><span class="ms">auto_awesome</span>Features</a>
+    <a href="/downloads"><span class="ms">download</span>Downloads</a>
+    <a href="/#faq"><span class="ms">help</span>FAQ</a>
+    <a href="/partners"><span class="ms">handshake</span>Partners</a>
+    <a href="/docs"><span class="ms">menu_book</span>Docs</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1>Your music library, <em>fully tagged</em>.</h1>
+      <p class="lead">Mornye Neo matches a song from a link or a name across music catalogs, then fills in cover art, synced lyrics, ISRC and the rest of the tags.</p>
+      <div class="actions">
+        <a class="btn filled" href="/downloads"><span class="ms">download</span>Download</a>
+        <a class="btn tonal" href="/docs"><span class="ms">extension</span>Build an extension</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><span class="ms">android</span>Android 7.0+</span>
+        <span class="chip"><span class="ms">code</span>Open source, LGPL-3.0</span>
+      </div>
+    </div>
+    <figure class="showcase">
+      <img class="for-light" src="/assets/showcase-light.png" width="1500" height="783" alt="Mornye Neo 5.3 in light theme: synced lyrics, Now Playing, Computers and AI Translation screens">
+      <img class="for-dark" src="/assets/showcase-dark.png" width="1500" height="783" alt="Mornye Neo 5.3 in dark theme: synced lyrics, Now Playing, Computers and AI Translation screens">
+    </figure>
+  </div>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Features</span>
+        <h2>What the app does</h2>
+        <p>Built with Flutter and Rust. One lookup, every field the catalogs know about.</p>
+      </div>
+      <div class="features">
+        <div class="feat"><div class="badge"><svg data-shape="cookie9" viewBox="0 0 100 100"></svg><span class="ms">join_inner</span></div><h3>Catalog matching</h3><p>A link or an ISRC is matched to the same recording on Tidal, Qobuz, Deezer and other catalogs.</p></div>
+        <div class="feat"><div class="badge"><svg data-shape="clover4" viewBox="0 0 100 100"></svg><span class="ms">alt_route</span></div><h3>Multiple catalogs</h3><p>Tidal, Qobuz, Deezer and more through extensions. If one catalog misses a track, the next one fills the gap.</p></div>
+        <div class="feat"><div class="badge"><svg data-shape="burst" viewBox="0 0 100 100"></svg><span class="ms">extension</span></div><h3>Extensions</h3><p>Community-built sources and tools, installed from the built-in Store with one tap.</p></div>
+        <div class="feat"><div class="badge"><svg data-shape="sunny" viewBox="0 0 100 100"></svg><span class="ms">link</span></div><h3>Search by link or name</h3><p>Paste a Tidal, Qobuz or Deezer link, or type a song name. The app resolves the rest.</p></div>
+        <div class="feat"><div class="badge"><svg data-shape="flower" viewBox="0 0 100 100"></svg><span class="ms">queue_music</span></div><h3>Albums and playlists</h3><p>Look up a whole album or playlist at once. Tracks are processed one at a time, in order.</p></div>
+        <div class="feat"><div class="badge"><svg data-shape="pentagon" viewBox="0 0 100 100"></svg><span class="ms">lyrics</span></div><h3>Rich metadata</h3><p>Cover art, synced lyrics, genre, label and copyright, all embedded in the file.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="screens">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Inside the app</span>
+        <h2>Inside the app</h2>
+        <p>Screens from Mornye Neo, shown in light or dark to match this page.</p>
+      </div>
+      <div class="rail">
+        <div class="shot"><div class="phone"><img class="for-light" src="/assets/shots/nowplaying-light.webp" width="720" height="1616" alt="Now Playing with the album cover, playback controls and a FLAC quality chip" loading="lazy"><img class="for-dark" src="/assets/shots/nowplaying-dark.webp" width="720" height="1616" alt="Now Playing with the album cover, playback controls and a FLAC quality chip" loading="lazy"></div><div><b>Now Playing</b><span>Format, bit depth and sample rate at a glance</span></div></div>
+        <div class="shot"><div class="phone"><img class="for-light" src="/assets/shots/lyrics-light.webp" width="720" height="1616" alt="Now Playing with synced lyrics" loading="lazy"><img class="for-dark" src="/assets/shots/lyrics-dark.webp" width="720" height="1616" alt="Now Playing with synced lyrics" loading="lazy"></div><div><b>Synced lyrics</b><span>Lines light up as the song plays</span></div></div>
+        <div class="shot"><div class="phone"><img class="for-light" src="/assets/shots/devices-light.webp" width="720" height="1616" alt="Devices sheet for choosing between this phone and a paired computer" loading="lazy"><img class="for-dark" src="/assets/shots/devices-dark.webp" width="720" height="1616" alt="Devices sheet for choosing between this phone and a paired computer" loading="lazy"></div><div><b>Devices</b><span>Play on this phone or a linked device</span></div></div>
+        <div class="shot"><div class="phone"><img class="for-light" src="/assets/shots/link-paired-light.webp" width="720" height="1616" alt="Computers screen with a paired computer and sharing options" loading="lazy"><img class="for-dark" src="/assets/shots/link-paired-dark.webp" width="720" height="1616" alt="Computers screen with a paired computer and sharing options" loading="lazy"></div><div><b>Computers</b><span>Link to another Mornye Neo device</span></div></div>
+        <div class="shot"><div class="phone"><img class="for-light" src="/assets/shots/ai-translation-light.webp" width="720" height="1616" alt="AI Translation settings with provider, API key and model" loading="lazy"><img class="for-dark" src="/assets/shots/ai-translation-dark.webp" width="720" height="1616" alt="AI Translation settings with provider, API key and model" loading="lazy"></div><div><b>AI Translation</b><span>Translate lyrics with your own API key</span></div></div>
+        <div class="shot"><div class="phone"><img class="for-light" src="/assets/shots/playback-light.webp" width="720" height="1616" alt="Playback settings with gapless playback, AutoMix and autoplay" loading="lazy"><img class="for-dark" src="/assets/shots/playback-dark.webp" width="720" height="1616" alt="Playback settings with gapless playback, AutoMix and autoplay" loading="lazy"></div><div><b>Playback</b><span>Gapless playback, AutoMix and autoplay</span></div></div>
+        <div class="shot"><div class="phone"><img class="for-light" src="/assets/shots/settings-light.webp" width="720" height="1616" alt="Settings screen with grouped options" loading="lazy"><img class="for-dark" src="/assets/shots/settings-dark.webp" width="720" height="1616" alt="Settings screen with grouped options" loading="lazy"></div><div><b>Settings</b><span>Appearance, playback, lyrics and more</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="download">
+    <div class="wrap">
+      <div class="release">
+        <svg class="deco" data-shape="burst" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <div class="copy">
+          <div>
+            <h2 id="getTitle">Get Mornye Neo</h2>
+            <p class="meta" id="getMeta">No releases yet</p>
+          </div>
+          <div class="actions">
+            <a class="btn filled" href="/downloads"><span class="ms">history</span>All downloads and changelogs</a>
+          </div>
+        </div>
+        <ul class="dl grouped" id="getList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Why does a lookup return "Song not found"?<span class="ms">expand_more</span></summary><p class="ans">The track may not be listed in the catalogs you have enabled. Enable more services in Settings › Download › Provider Priority, or install another extension such as Amazon Music from the Store.</p></details>
+        <details><summary>Why are some tags missing?<span class="ms">expand_more</span></summary><p class="ans">Each catalog stores different fields, so a track found on one service can carry fewer tags than on another. Turning on more services gives the app more places to look.</p></details>
+        <details><summary>Can I look up a whole playlist?<span class="ms">expand_more</span></summary><p class="ans">Yes. Paste the playlist link in the search bar. The app fetches every track and adds them to the queue.</p></details>
+        <details><summary>Why does the app need storage permission?<span class="ms">expand_more</span></summary><p class="ans">It writes tags, cover art and lyrics into the files on your device. On Android 13 and later you may need to allow "All files access" in Settings › Apps › Mornye Neo › Permissions.</p></details>
+        <details><summary>Is this app safe?<span class="ms">expand_more</span></summary><p class="ans">The app is fully open source, so you can read the code on GitHub. Every release is scanned with VirusTotal.</p></details>
+        <details><summary>The app doesn't work in my country<span class="ms">expand_more</span></summary><p class="ans">Some countries restrict access to certain streaming service APIs. Try a VPN that connects through a different region.</p></details>
+        <details><summary>How do I create my own extension?<span class="ms">expand_more</span></summary><p class="ans">Read the <a href="/docs">Extension Development Guide</a> for the manifest format, the script API and packaging.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="about">
+      <a class="brand" href="#top"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#sf-logo"/></svg><b>Mornye Neo</b></a>
+      <p>Built and maintained by Issan Naik. Based on the original Mornye project by zarzet.</p>
+    </div>
+    <div><h4>App</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Downloads</a></li><li><a href="/docs">Documentation</a></li></ul></div>
+    <div><h4>Community</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Releases</a></li><li><a href="https://github.com/iissannaik/Mornye-Neo/issues">Issues</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo">GitHub</a></li><li><a href="https://github.com/iissannaik">Developer</a></li><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Releases</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Issan Naik · LGPL-3.0-only</span><span>Made with Flutter and Rust</span></div>
+</footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

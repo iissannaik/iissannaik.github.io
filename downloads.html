@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Downloads - Mornye Neo</title>
+<meta name="description" content="Latest Mornye Neo releases with changelogs and direct download links.">
+<meta name="theme-color" content="#f4fbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1415" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://iissannaik.github.io/downloads">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mornye Neo">
+<meta property="og:title" content="Downloads - Mornye Neo">
+<meta property="og:description" content="Latest Mornye Neo releases with changelogs and direct download links.">
+<meta property="og:url" content="https://iissannaik.github.io/downloads">
+<meta property="og:image" content="https://iissannaik.github.io/assets/showcase-light.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sf-logo" viewBox="31 23 38 50"><path d="M50 27V68M38 57L50 69L62 57M35 36V46M65 36V46" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#sf-logo"/></svg><b>Mornye Neo</b></a>
+    <ul class="nav">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#features">Features</a></li>
+      <li><a class="on" href="/downloads">Downloads</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/partners">Partners</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li class="keep"><button class="icon-btn" id="theme" type="button" aria-label="Switch theme"><span class="ms" id="themeIcon">brightness_auto</span></button></li>
+      <li class="keep menu-only"><button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuSheet"><span class="ms">menu</span></button></li>
+    </ul>
+  </div>
+  <nav class="wrap menu-sheet" id="menuSheet" hidden>
+    <a href="/"><span class="ms">home</span>Home</a>
+    <a href="/#features"><span class="ms">auto_awesome</span>Features</a>
+    <a class="on" href="/downloads"><span class="ms">download</span>Downloads</a>
+    <a href="/#faq"><span class="ms">help</span>FAQ</a>
+    <a href="/partners"><span class="ms">handshake</span>Partners</a>
+    <a href="/docs"><span class="ms">menu_book</span>Docs</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Downloads</h1>
+      <p>Every release with its changelog and direct download links. Files come straight from GitHub.</p>
+    </header>
+    <section id="latest" aria-live="polite"><p class="loading">Loading the latest release…</p></section>
+    <section class="older" id="older" hidden>
+      <h2>Previous releases</h2>
+      <div class="list" id="olderList"></div>
+    </section>
+    <a class="btn outlined all-link" href="https://github.com/iissannaik/Mornye-Neo/releases"><span class="ms">open_in_new</span>View all releases on GitHub</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="about">
+      <a class="brand" href="/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#sf-logo"/></svg><b>Mornye Neo</b></a>
+      <p>Built and maintained by Issan Naik. Based on the original Mornye project by zarzet.</p>
+    </div>
+    <div><h4>App</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Downloads</a></li><li><a href="/docs">Documentation</a></li></ul></div>
+    <div><h4>Community</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Releases</a></li><li><a href="https://github.com/iissannaik/Mornye-Neo/issues">Issues</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo">GitHub</a></li><li><a href="https://github.com/iissannaik">Developer</a></li><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Releases</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Issan Naik · LGPL-3.0-only</span><span>Made with Flutter and Rust</span></div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/downloads.js"></script>
+</body>
+</html>

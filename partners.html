@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partners - Mornye Neo</title>
+<meta name="description" content="The APIs and services that power Mornye Neo.">
+<meta name="theme-color" content="#f4fbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1415" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://iissannaik.github.io/partners">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mornye Neo">
+<meta property="og:title" content="Partners - Mornye Neo">
+<meta property="og:description" content="The APIs and services that power Mornye Neo.">
+<meta property="og:url" content="https://iissannaik.github.io/partners">
+<meta property="og:image" content="https://iissannaik.github.io/assets/showcase-light.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sf-logo" viewBox="31 23 38 50"><path d="M50 27V68M38 57L50 69L62 57M35 36V46M65 36V46" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#sf-logo"/></svg><b>Mornye Neo</b></a>
+    <ul class="nav">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/downloads">Downloads</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a class="on" href="/partners">Partners</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li class="keep"><button class="icon-btn" id="theme" type="button" aria-label="Switch theme"><span class="ms" id="themeIcon">brightness_auto</span></button></li>
+      <li class="keep menu-only"><button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuSheet"><span class="ms">menu</span></button></li>
+    </ul>
+  </div>
+  <nav class="wrap menu-sheet" id="menuSheet" hidden>
+    <a href="/"><span class="ms">home</span>Home</a>
+    <a href="/#features"><span class="ms">auto_awesome</span>Features</a>
+    <a href="/downloads"><span class="ms">download</span>Downloads</a>
+    <a href="/#faq"><span class="ms">help</span>FAQ</a>
+    <a class="on" href="/partners"><span class="ms">handshake</span>Partners</a>
+    <a href="/docs"><span class="ms">menu_book</span>Docs</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Partners and services</h1>
+      <p>Mornye Neo depends on these APIs and tools. Thank you to the people who run them.</p>
+    </header>
+    <section class="block" style="padding-top:24px">
+      <div class="head"><span class="kicker">Infrastructure</span><h2>APIs and tools</h2><p>Link matching, lyrics, catalog data and more.</p></div>
+      <div class="partners">
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="burst" viewBox="0 0 100 100"></svg><span class="ms">subtitles</span></div>
+        <div class="feat-text">
+          <span class="role">Lyrics proxy</span>
+          <h3>Paxsenix</h3>
+          <p>Fetches Apple Music and QQ Music lyrics, including the word-by-word synced format Mornye Neo uses.</p>
+          <a class="text-link" href="https://lyrics.paxsenix.org">lyrics.paxsenix.org<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="cookie9" viewBox="0 0 100 100"></svg><span class="ms">lyrics</span></div>
+        <div class="feat-text">
+          <span class="role">Lyrics library</span>
+          <h3>lrc.red</h3>
+          <p>Lyrics for about 30 million tracks, synced where timing exists, in TTML, LRC or plain text.</p>
+          <a class="text-link" href="https://lrc.red">lrc.red<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="clover4" viewBox="0 0 100 100"></svg><span class="ms">lyrics</span></div>
+        <div class="feat-text">
+          <span class="role">Lyrics provider</span>
+          <h3>LyricsPlus</h3>
+          <p>The Go lyrics provider behind YouLy+. A light, fast scraper for synced lyrics.</p>
+          <a class="text-link" href="https://github.com/ibratabian17/LyricsPlus">ibratabian17/LyricsPlus<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="sunny" viewBox="0 0 100 100"></svg><span class="ms">lyrics</span></div>
+        <div class="feat-text">
+          <span class="role">Synced lyrics</span>
+          <h3>LRCLIB</h3>
+          <p>Open database of time-stamped lyrics. They are embedded straight into your music files, so players that read embedded lyrics show them in sync with the music.</p>
+          <a class="text-link" href="https://lrclib.net">lrclib.net<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="burst" viewBox="0 0 100 100"></svg><span class="ms">translate</span></div>
+        <div class="feat-text">
+          <span class="role">Synced lyrics</span>
+          <h3>BetterLyrics</h3>
+          <p>Open-source project for time-synced lyrics with translation and romanization.</p>
+          <a class="text-link" href="https://betterlyrics.org">betterlyrics.org<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="cookie9" viewBox="0 0 100 100"></svg><span class="ms">album</span></div>
+        <div class="feat-text">
+          <span class="role">Catalog data</span>
+          <h3>Deezer</h3>
+          <p>Public catalog API for track, album and artist details, cover art and ISRC lookups.</p>
+          <a class="text-link" href="https://developers.deezer.com">developers.deezer.com<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="clover4" viewBox="0 0 100 100"></svg><span class="ms">database</span></div>
+        <div class="feat-text">
+          <span class="role">Open music database</span>
+          <h3>MusicBrainz</h3>
+          <p>Community database used to look up recordings by ISRC and fill in release details.</p>
+          <a class="text-link" href="https://musicbrainz.org">musicbrainz.org<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="sunny" viewBox="0 0 100 100"></svg><span class="ms">link</span></div>
+        <div class="feat-text">
+          <span class="role">Link resolution</span>
+          <h3>Song.link</h3>
+          <p>Translates a streaming link into the matching Tidal, Qobuz, Amazon and YouTube IDs, so Mornye Neo can match every track across catalogs.</p>
+          <a class="text-link" href="https://song.link">song.link<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="burst" viewBox="0 0 100 100"></svg><span class="ms">swap_horiz</span></div>
+        <div class="feat-text">
+          <span class="role">Link conversion</span>
+          <h3>UniTune</h3>
+          <p>Open-source API that converts music links between services and reads their metadata.</p>
+          <a class="text-link" href="https://github.com/FlazeIGuess/unitune-api">FlazeIGuess/unitune-api<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="cookie9" viewBox="0 0 100 100"></svg><span class="ms">hub</span></div>
+        <div class="feat-text">
+          <span class="role">Universal links</span>
+          <h3>Squigly</h3>
+          <p>Turns one music link into a universal link that opens on every major service.</p>
+          <a class="text-link" href="https://squigly.link">squigly.link<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="partner feat">
+        <div class="badge"><svg data-shape="clover4" viewBox="0 0 100 100"></svg><span class="ms">graphic_eq</span></div>
+        <div class="feat-text">
+          <span class="role">Qobuz and Deezer catalog</span>
+          <h3>Ruubiiiii</h3>
+          <p>Hosts the MusicDL API that serves Qobuz and Deezer track data to the app.</p>
+          <a class="text-link" href="https://github.com/Ruubiiiii">Ruubiiiii<span class="ms">arrow_outward</span></a>
+        </div>
+      </div>
+      </div>
+      <p class="note">Mornye Neo is not affiliated with, endorsed by or connected to any of the services listed above. All trademarks and logos belong to their respective owners.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="about">
+      <a class="brand" href="/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#sf-logo"/></svg><b>Mornye Neo</b></a>
+      <p>Built and maintained by Issan Naik. Based on the original Mornye project by zarzet.</p>
+    </div>
+    <div><h4>App</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Downloads</a></li><li><a href="/docs">Documentation</a></li></ul></div>
+    <div><h4>Community</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Releases</a></li><li><a href="https://github.com/iissannaik/Mornye-Neo/issues">Issues</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/iissannaik/Mornye-Neo">GitHub</a></li><li><a href="https://github.com/iissannaik">Developer</a></li><li><a href="https://github.com/iissannaik/Mornye-Neo/releases">Releases</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Issan Naik · LGPL-3.0-only</span><span>Made with Flutter and Rust</span></div>
+</footer>
+<script src="/assets/site.js"></script>
+
+</body>
+</html>
