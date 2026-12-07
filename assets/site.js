@@ -98,8 +98,31 @@
   const menuBtn = document.getElementById("menuBtn"), sheet = document.getElementById("menuSheet");
   if (menuBtn && sheet) menuBtn.addEventListener("click", () => {
     const open = sheet.hidden;
-    // Animate the sheet's height so the content below slides down smoothly.
-    window.sfToggleBlock(sheet, open);
+    if (sheet._anim) { sheet._anim.cancel(); sheet._anim = null; }
+    if (reduced()) {
+      sheet.hidden = !open;
+    } else {
+      // Opacity + transform only: no layout reflow, so no frame jitter.
+      sheet.hidden = false;
+      const animation = sheet.animate(
+        [
+          { opacity: 0, transform: "translateY(-10px) scaleY(.96)" },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: open ? 450 : 380,
+          easing: open ? "cubic-bezier(.05,.7,.1,1)" : "cubic-bezier(.3,0,.8,.15)",
+          direction: open ? "normal" : "reverse",
+          fill: "both",
+        },
+      );
+      sheet._anim = animation;
+      animation.finished.then(() => {
+        if (sheet._anim !== animation) return;
+        sheet._anim = null;
+        if (!open) sheet.hidden = true;
+      }).catch(() => {});
+    }
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.querySelector(".ms").textContent = open ? "close" : "menu";
   });
