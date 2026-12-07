@@ -4,8 +4,10 @@ import sys, os, re, json, urllib.request
 REPO = "iissannaik/Mornye-Neo"
 d = sys.argv[1]
 
-req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases?per_page=10",
-                             headers={"Accept": "application/vnd.github+json", "User-Agent": "mornye-site-build"})
+headers = {"Accept": "application/vnd.github+json", "User-Agent": "mornye-site-build"}
+if os.environ.get("GITHUB_TOKEN"):
+    headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases?per_page=10", headers=headers)
 rel = [r for r in json.load(urllib.request.urlopen(req, timeout=20)) if not r.get("draft") and not r.get("prerelease")]
 if not rel:
     json.dump([], open(os.path.join(d, "assets/releases.json"), "w"), ensure_ascii=False)

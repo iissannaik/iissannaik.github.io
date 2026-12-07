@@ -86,7 +86,7 @@
   });
   let sel = 0, hits = [];
   const escH = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const mark = (s, q) => { const i = s.toLowerCase().indexOf(q); return i < 0 ? escH(s) : escH(s.slice(0, i)) + "<mark>" + escH(s.slice(i, i + q.length)) + "</mark>" + escH(s.slice(i + q.length)); };
+  const mark = (s, q) => { if (!q) return escH(s); const i = s.toLowerCase().indexOf(q); return i < 0 ? escH(s) : escH(s.slice(0, i)) + "<mark>" + escH(s.slice(i, i + q.length)) + "</mark>" + escH(s.slice(i + q.length)); };
   function render() {
     const q = input.value.trim().toLowerCase();
     if (!q) { hits = index.filter((x, i) => !x.section).slice(0, 12); }

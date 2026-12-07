@@ -2,7 +2,7 @@
 
 Source of `iissannaik.github.io`, the website for [Mornye Neo](https://github.com/iissannaik/Mornye-Neo).
 
-Plain HTML, CSS and JavaScript. There is no framework, no bundler and no build step: the files in this folder are exactly what GitHub Pages deploys from the `main` branch.
+Plain HTML, CSS and JavaScript. There is no framework, no bundler and no build step: the files in this folder are exactly what GitHub Pages deploys from the `master` branch.
 
 ## Pages
 
@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. There is no framework, no bundler and no build s
 | `docs.html` | Extension API docs |
 | `partners.html` | Partners and API credits |
 
-Styles are in `assets/site.css` (all pages) and `assets/docs.css` (docs only). Scripts are `assets/site.js`, `assets/downloads.js` and `assets/docs.js`.
+Styles are in `assets/site.css` (all pages) and `assets/docs.css` (docs only). Scripts are `assets/site.js`, `assets/downloads.js` and `assets/docs.js`. `sw.js` serves `offline.html` when a navigation cannot reach the network.
 
 ## Run it locally
 
