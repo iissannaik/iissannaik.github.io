@@ -110,26 +110,28 @@
   const icon = document.getElementById("copyExtRepoIcon");
   let timer;
   const show = (text, glyph) => { label.textContent = text; icon.textContent = glyph; };
+  const fallbackCopy = text => {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;outline:0;box-shadow:none;background:transparent;font-size:12pt";
+    document.body.appendChild(field);
+    field.focus();
+    field.select();
+    field.setSelectionRange(0, text.length);
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (e) {}
+    field.remove();
+    return copied;
+  };
   button.addEventListener("click", async () => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(url);
-      } else {
-        const field = document.createElement("textarea");
-        field.value = url;
-        field.setAttribute("readonly", "");
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.appendChild(field);
-        field.select();
-        const copied = document.execCommand("copy");
-        field.remove();
-        if (!copied) throw new Error("copy failed");
-      }
-      show("Copied", "check");
-    } catch (e) {
-      show("Copy failed", "error");
+    let copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {}
     }
+    if (!copied) copied = fallbackCopy(url);
+    show(copied ? "Copied" : "Copy failed", copied ? "check" : "error");
+    if (!copied) window.prompt("Copy extension repository URL:", url);
     clearTimeout(timer);
     timer = setTimeout(() => show("Copy extension repository", "content_copy"), 2000);
   });
