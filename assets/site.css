@@ -137,16 +137,19 @@ section.block { padding-block: 72px; }
 
 /* Features: items sit on the page, each icon wears a different M3 shape */
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
-.feat { display: grid; gap: 12px; align-content: start; justify-items: center; min-width: 0; text-align: center; }
+.feat { display: grid; gap: 12px; align-content: start; min-width: 0; }
 .feat .badge { position: relative; width: 72px; height: 72px; display: grid; place-items: center; }
 .feat .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s var(--spring); }
 .feat:hover .badge svg { transform: rotate(45deg) scale(1.06); }
-.feat .badge .ms { position: relative; font-size: 32px; }
+.feat .badge .ms { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; font-size: 32px; line-height: 1; }
+/* The pentagon points up, so its visual mass (and center) sits below the
+   shape's box center; nudge its glyph down to sit in the middle of the shape. */
+.feat:nth-child(6) .badge .ms { transform: translateY(4px); }
 .feat:nth-child(3n+1) .badge { color: var(--primary-container); } .feat:nth-child(3n+1) .badge .ms { color: var(--on-primary-container); }
 .feat:nth-child(3n+2) .badge { color: var(--tertiary-container); } .feat:nth-child(3n+2) .badge .ms { color: var(--on-tertiary-container); }
 .feat:nth-child(3n) .badge { color: var(--secondary-container); } .feat:nth-child(3n) .badge .ms { color: var(--on-secondary-container); }
 .feat h3 { font: var(--title-l); }
-.feat p { color: var(--on-surface-variant); font: var(--body-m); font-size: 15px; line-height: 22px; max-width: 32em; margin-inline: auto; }
+.feat p { color: var(--on-surface-variant); font: var(--body-m); font-size: 15px; line-height: 22px; max-width: 32em; }
 .spec { font-variant-numeric: tabular-nums; color: var(--on-surface); font-weight: 500; }
 
 /* Screenshot rail */
