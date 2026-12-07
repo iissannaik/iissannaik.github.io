@@ -1,5 +1,5 @@
 // Mornye Neo: show a friendly offline page when a navigation cannot reach the network.
-const CACHE = 'mornye-neo-offline-v2';
+const CACHE = 'mornye-neo-offline-v3';
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', event => {
