@@ -56,7 +56,7 @@
   function animateHeight(el, from, to, opening) {
     if (reduced()) return null;
     el.classList.add("collapsing");
-    const a = el.animate({ height: [from + "px", to + "px"] }, { duration: opening ? 450 : 260, easing: opening ? DECEL : ACCEL });
+    const a = el.animate({ height: [from + "px", to + "px"] }, { duration: opening ? 500 : 450, easing: opening ? DECEL : ACCEL });
     a.onfinish = a.oncancel = () => el.classList.remove("collapsing");
     return a;
   }
@@ -65,10 +65,13 @@
       el.hidden = false;
       const h = el.scrollHeight;
       const a = animateHeight(el, 0, h, true);
-      if (a) el.animate({ opacity: [0, 1] }, { duration: 300, easing: "cubic-bezier(.34,.8,.34,1)" });
+      if (a) el.animate({ opacity: [0, 1] }, { duration: 400, easing: DECEL });
     } else {
       const a = animateHeight(el, el.offsetHeight, 0, false);
-      if (a) a.onfinish = () => { el.hidden = true; el.classList.remove("collapsing"); }; else el.hidden = true;
+      if (a) {
+        el.animate({ opacity: [1, 0] }, { duration: 350, easing: ACCEL });
+        a.onfinish = () => { el.hidden = true; el.classList.remove("collapsing"); };
+      } else el.hidden = true;
     }
   };
   window.sfSmoothDetails = scope => (scope || document).querySelectorAll(".faq > details, .list > details").forEach(d => {
