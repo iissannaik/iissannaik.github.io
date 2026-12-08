@@ -158,6 +158,7 @@ if ('serviceWorker' in navigator) {
       const rows = [
         { key: "arm64", name: "arm64 APK", note: "Most Android phones", url: find(/arm64.*\.apk$/i) },
         { key: "arm32", name: "arm32 APK", note: "Older 32-bit devices", url: find(/arm32.*\.apk$/i) },
+        { key: "universal", name: "universal APK", note: "Works on any Android device", url: find(/universal.*\.apk$/i) },
       ];
       if (!r.tag_name || rows.some(row => !row.url)) return;
       list.innerHTML = '<li class="os"><span class="os-name">Android</span><ul>' + rows.map(row =>

@@ -36,7 +36,8 @@ for a in latest["assets"]:
     n = a["name"]
     if re.search(r"arm64.*\.apk$", n, re.I): url["arm64"] = a["browser_download_url"]
     elif re.search(r"arm32.*\.apk$", n, re.I): url["arm32"] = a["browser_download_url"]
-assert len(url) == 2, url
+    elif re.search(r"universal.*\.apk$", n, re.I): url["universal"] = a["browser_download_url"]
+assert len(url) == 3, url
 
 p = os.path.join(d, "index.html")
 t = open(p).read()
@@ -48,6 +49,7 @@ rows = "".join(
     for key, label, note in (
         ("arm64", "arm64 APK", "Most Android phones"),
         ("arm32", "arm32 APK", "Older 32-bit devices"),
+        ("universal", "universal APK", "Works on any Android device"),
     )
 )
 t, k3 = re.subn(r'<ul class="dl grouped" id="getList">[\s\S]*?</ul>',
