@@ -42,7 +42,8 @@ assert len(url) == 3, url
 p = os.path.join(d, "index.html")
 t = open(p).read()
 t, k1 = re.subn(r'<h2 id="getTitle">Get [^<]*</h2>', f'<h2 id="getTitle">Get Mornye Neo {ver}</h2>', t)
-t, k2 = re.subn(r'<p class="meta" id="getMeta">Released [^<]*?(?= ·)', f'<p class="meta" id="getMeta">Released {date}', t)
+t, k2 = re.subn(r'<p class="meta" id="getMeta">[^<]*</p>',
+                f'<p class="meta" id="getMeta">Released {date} · SHA-256 checksums included</p>', t)
 rows = "".join(
     f'<li><a data-file="{key}" href="{url[key]}"><span class="ms fill">android</span>'
     f'<span><b>{label}</b><small>{note}</small></span><span class="ms go">download</span></a></li>'
