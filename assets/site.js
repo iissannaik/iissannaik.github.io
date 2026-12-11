@@ -101,42 +101,6 @@
   });
 })();
 
-// Hero: copy the extension registry URL without leaving the page.
-(function () {
-  const button = document.getElementById("copyExtRepo");
-  if (!button) return;
-  const url = "https://raw.githubusercontent.com/mornyeapp/Mornye-Extension/main/registry.json";
-  const label = document.getElementById("copyExtRepoLabel");
-  const icon = document.getElementById("copyExtRepoIcon");
-  let timer;
-  const show = (text, glyph) => { label.textContent = text; icon.textContent = glyph; };
-  const fallbackCopy = text => {
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;outline:0;box-shadow:none;background:transparent;font-size:12pt";
-    document.body.appendChild(field);
-    field.focus();
-    field.select();
-    field.setSelectionRange(0, text.length);
-    let copied = false;
-    try { copied = document.execCommand("copy"); } catch (e) {}
-    field.remove();
-    return copied;
-  };
-  button.addEventListener("click", async () => {
-    let copied = false;
-    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-      try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {}
-    }
-    if (!copied) copied = fallbackCopy(url);
-    show(copied ? "Copied" : "Copy failed", copied ? "check" : "error");
-    if (!copied) window.prompt("Copy extension repository URL:", url);
-    clearTimeout(timer);
-    timer = setTimeout(() => show("Copy extension repository", "content_copy"), 2000);
-  });
-})();
-
 // Register the offline fallback for visits made while disconnected.
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
